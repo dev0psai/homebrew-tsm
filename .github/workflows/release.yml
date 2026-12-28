@@ -1,0 +1,38 @@
+name: release
+# tsm's release workflow pushes the tarball, the formula and the Windows installer here, then a
+# tag vX.Y.Z. This turns the tag into a GitHub Release with the installer attached: a download
+# URL that never changes (winget's manifests point at it; main keeps only the last 3).
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag, e.g. v0.5.50"
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+      - name: release with the installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          v=${TAG#v}
+          exe=windows/tsm-$v-setup.exe
+          test -f "$exe" || { echo "::error::$exe is not in $TAG"; exit 1; }
+          (cd windows && sha256sum -c "tsm-$v-setup.exe.sha256")
+          files="$exe $exe.sha256"
+          [ -f "tsm-$v.tgz" ] && files="$files tsm-$v.tgz tsm-$v.tgz.sha256"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $files --clobber
+          else
+            gh release create "$TAG" $files --title "tsm $TAG" --notes "tsm $v. macOS: brew install bikboy/tsm/tsm. Windows: winget install bikboy.tsm, or tsm-$v-setup.exe below (needs Node.js 22+)."
+          fi
