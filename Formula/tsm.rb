@@ -1,7 +1,7 @@
 # tsm: terminal session manager for tim-agent / pi (a herdr replacement).
-# The release tarball is installed with npm into this formula's prefix; node-pty's prebuilt
-# macOS binary comes with it. The fast native CLI (`tsm ls`, `send`, … in ~3 ms instead of
-# Node's ~70 ms) is built from its Rust source here; everything else runs on Node.
+# The release tarball is installed with npm into this formula's prefix. It carries the fast
+# native CLI prebuilt for macOS (native/bin/tsm-darwin-{arm64,x64}: `tsm ls`, `send`, … in
+# ~3 ms instead of Node's ~70 ms); everything else runs on Homebrew's node.
 class Tsm < Formula
   desc "Terminal session manager for tim-agent and pi agents (herdr replacement)"
   homepage "https://github.com/bikboy/homebrew-tsm"
@@ -9,7 +9,6 @@ class Tsm < Formula
   sha256 "a4dcad62c582a7fbe831e9dacb5516828d2c49e827e02356582edff70fb4b827"
   license "MIT"
 
-  depends_on "rust" => :build
   depends_on "node"
 
   def install
@@ -18,10 +17,9 @@ class Tsm < Formula
     # Install scripts stay on: node-pty picks its prebuilt binary, spawn-helper gets +x.
     system "npm", "install", *std_npm_args(ignore_scripts: false)
     pkg = libexec/"lib/node_modules/tsm"
-    # Fast native CLI, from the Rust source in the tarball. It finds node next to itself or
-    # through TSM_NODE, set by the launcher below.
-    system "cargo", "build", "--release", "--locked", "--manifest-path", pkg/"native/Cargo.toml"
-    native = pkg/"native/target/release/tsm"
+    native = pkg/"native/bin/tsm-darwin-#{Hardware::CPU.arm? ? "arm64" : "x64"}"
+    odie "no prebuilt native CLI in the release: #{native}" unless native.exist?
+    chmod 0755, native
     (bin/"tsm").write <<~SH
       #!/bin/bash
       export TSM_NODE="#{formula_opt_bin("node")}/node"
@@ -34,8 +32,8 @@ class Tsm < Formula
       exec "#{formula_opt_bin("node")}/node" "#{pkg}/bin/tsm.mjs" "$@"
     SH
     chmod 0755, bin/"tsm-node"
-    # Build leftovers: only the binary is needed.
-    rm_r Dir[pkg/"native/target/release/{build,deps,incremental,.fingerprint}"]
+    # Other platforms' binaries are not needed here.
+    (pkg/"native/bin").glob("tsm-*").each { |f| f.delete if f != native }
   end
 
   def caveats
