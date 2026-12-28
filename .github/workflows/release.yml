@@ -34,5 +34,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" $files --clobber
           else
-            gh release create "$TAG" $files --title "tsm $TAG" --notes "tsm $v. macOS: brew install bikboy/tsm/tsm. Windows: winget install bikboy.tsm, or tsm-$v-setup.exe below (needs Node.js 22+)."
+            gh release create "$TAG" $files --title "tsm $TAG" --notes "tsm $v. macOS: brew install dev0psai/tsm/tsm. Windows: winget install tsm, or tsm-$v-setup.exe below (needs Node.js 22+)."
           fi

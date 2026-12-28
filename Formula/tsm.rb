@@ -4,8 +4,8 @@
 # ~3 ms instead of Node's ~70 ms); everything else runs on Homebrew's node.
 class Tsm < Formula
   desc "Terminal session manager for tim-agent and pi agents (herdr replacement)"
-  homepage "https://github.com/bikboy/homebrew-tsm"
-  url "https://raw.githubusercontent.com/bikboy/homebrew-tsm/main/tsm-0.5.51.tgz"
+  homepage "https://github.com/dev0psai/homebrew-tsm"
+  url "https://raw.githubusercontent.com/dev0psai/homebrew-tsm/main/tsm-0.5.51.tgz"
   sha256 "e59d3c2fe1792e4557361b52b68d9c1636f255a77e86286f351376bf37ee5a6a"
   license "MIT"
 

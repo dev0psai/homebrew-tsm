@@ -5,10 +5,10 @@ tsm, the terminal session manager for tim-agent and pi (a herdr replacement).
 **macOS (Homebrew):**
 
 ```
-brew install bikboy/tsm/tsm
+brew install dev0psai/tsm/tsm
 ```
 
-**Windows (winget):** `winget install bikboy.tsm`. Until the package is listed in winget,
+**Windows (winget):** `winget install tsm` (package `DevOpsAI.tsm`). Until the package is listed in winget,
 run the installer from this repo, `tsm-<version>-setup.exe` (needs Node.js 22+).
 
 Updates: `tsm update` (or menu → update tsm) runs `brew upgrade tsm` / the new installer
