@@ -13,10 +13,10 @@ class Tsm < Formula
   depends_on "node"
 
   def install
-    # Homebrew unpacks the tarball; npm installs from the unpacked package dir. Install scripts
-    # run (node-pty: picks its prebuilt binary and makes spawn-helper executable).
-    # --global: the npm layout libexec/lib/node_modules/tsm, which tsm recognises as an install.
-    system "npm", "install", "--global", "--prefix=#{libexec}", "--no-fund", "--no-audit", "--omit=dev", buildpath.to_s
+    # Homebrew's npm helper packs the unpacked package back into a tarball (a directory would
+    # only be symlinked, and the build dir is deleted) and installs it globally into libexec.
+    # Install scripts stay on: node-pty picks its prebuilt binary, spawn-helper gets +x.
+    system "npm", "install", *std_npm_args(ignore_scripts: false)
     pkg = libexec/"lib/node_modules/tsm"
     # Fast native CLI, from the Rust source in the tarball. It finds node next to itself or
     # through TSM_NODE, set by the launcher below.
@@ -24,14 +24,14 @@ class Tsm < Formula
     native = pkg/"native/target/release/tsm"
     (bin/"tsm").write <<~SH
       #!/bin/bash
-      export TSM_NODE="#{Formula["node"].opt_bin}/node"
+      export TSM_NODE="#{formula_opt_bin("node")}/node"
       exec "#{native}" "$@"
     SH
     chmod 0755, bin/"tsm"
     # The Node CLI directly, for anything that wants it (and as a fallback).
     (bin/"tsm-node").write <<~SH
       #!/bin/bash
-      exec "#{Formula["node"].opt_bin}/node" "#{pkg}/bin/tsm.mjs" "$@"
+      exec "#{formula_opt_bin("node")}/node" "#{pkg}/bin/tsm.mjs" "$@"
     SH
     chmod 0755, bin/"tsm-node"
     # Build leftovers: only the binary is needed.
