@@ -14,9 +14,24 @@ class Tsm < Formula
   def install
     # Homebrew's npm helper packs the unpacked package back into a tarball (a directory would
     # only be symlinked, and the build dir is deleted) and installs it globally into libexec.
-    # Install scripts stay on: node-pty picks its prebuilt binary, spawn-helper gets +x.
-    system "npm", "install", *std_npm_args(ignore_scripts: false)
+    # Install scripts off: no dependency runs code at install time.
+    system "npm", "install", *std_npm_args
     pkg = libexec/"lib/node_modules/tsm"
+    cd pkg do
+      # The dependency tree the release checked (npm-shrinkwrap.json, from 0.5.53): npm resolves
+      # version ranges afresh for a tarball, npm ci in the package follows the shrinkwrap.
+      if (pkg/"npm-shrinkwrap.json").exist?
+        system "npm", "ci", "--omit=dev", "--ignore-scripts", "--no-fund", "--no-audit"
+      end
+      # The one dependency script tsm needs: node-pty's (prebuilt binary, spawn-helper).
+      system "npm", "rebuild", "node-pty", "--no-fund", "--no-audit"
+      # tsm's own postinstall (spawn-helper +x; never fails).
+      system formula_opt_bin("node")/"node", "scripts/postinstall.mjs"
+    end
+    # node-pty ships prebuilt binaries for every platform; Windows' alone are 58 MB.
+    (pkg/"node_modules/node-pty/prebuilds").glob("*").each do |d|
+      rm_r d unless d.basename.to_s.start_with?("darwin-")
+    end
     native = pkg/"native/bin/tsm-darwin-#{Hardware::CPU.arm? ? "arm64" : "x64"}"
     odie "no prebuilt native CLI in the release: #{native}" unless native.exist?
     chmod 0755, native
