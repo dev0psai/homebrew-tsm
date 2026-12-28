@@ -5,8 +5,8 @@
 class Tsm < Formula
   desc "Terminal session manager for tim-agent and pi agents (herdr replacement)"
   homepage "https://github.com/dev0psai/homebrew-tsm"
-  url "https://raw.githubusercontent.com/dev0psai/homebrew-tsm/main/tsm-0.5.51.tgz"
-  sha256 "e59d3c2fe1792e4557361b52b68d9c1636f255a77e86286f351376bf37ee5a6a"
+  url "https://raw.githubusercontent.com/dev0psai/homebrew-tsm/main/tsm-0.5.52.tgz"
+  sha256 "34065dec1361225b5d5ac359ba98732622feacb18743dd80038a75c7de39df05"
   license "MIT"
 
   depends_on "node"
