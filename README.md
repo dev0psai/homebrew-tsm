@@ -1,3 +1,5 @@
+<img src="img/tsm-icon.png" width="80" align="right" alt="tsm icon">
+
 # homebrew-tsm
 
 tsm, the terminal session manager for tim-agent and pi (a herdr replacement).
