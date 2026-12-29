@@ -2,7 +2,7 @@
 
 # homebrew-tsm
 
-tsm, the terminal session manager for tim-agent and pi (a herdr replacement).
+Homebrew tap for [tsm](https://github.com/dev0psai/tsm), a terminal session manager for coding agents.
 
 **macOS (Homebrew):**
 
@@ -11,10 +11,11 @@ brew install dev0psai/tsm/tsm
 ```
 
 **Windows (winget):** `winget install tsm` (package `DevOpsAI.tsm`). Until the package is listed in winget,
-run the installer from this repo, `tsm-<version>-setup.exe` (needs Node.js 22+).
+run `tsm-<version>-setup.exe` from [tsm's releases](https://github.com/dev0psai/tsm/releases) (needs Node.js 22+).
 
 Updates: `tsm update` (or menu → update tsm) runs `brew upgrade tsm` / the new installer
 and restarts tsm live; on macOS the panes keep running.
 
-Releases are published here by tsm's release workflow: the npm tarball, its sha256, the
-formula (`Formula/tsm.rb`), and the Windows installer.
+This repo holds only the formula. tsm's release workflow points `Formula/tsm.rb` at each
+release's tarball (`url` and `sha256`); source, issues and releases are in
+[dev0psai/tsm](https://github.com/dev0psai/tsm).
