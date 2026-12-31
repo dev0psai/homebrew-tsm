@@ -5,8 +5,8 @@
 class Tsm < Formula
   desc "Terminal session manager for coding agents"
   homepage "https://github.com/dev0psai/tsm"
-  url "https://github.com/dev0psai/tsm/releases/download/v0.5.83/tsm-0.5.83.tgz"
-  sha256 "1dc075daa7d4fdc2a6c49755dcb727065655d6de39dfc6e77b94ea44422e0c87"
+  url "https://github.com/dev0psai/tsm/releases/download/v0.5.84/tsm-0.5.84.tgz"
+  sha256 "424e333ab84773d987ea2363639ce4255f4e1000da6605e8c23caae2e66f182b"
   license "MIT"
 
   depends_on "node"
